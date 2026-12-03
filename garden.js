@@ -31,11 +31,11 @@ function plantCard(p) {
   `;
 }
 
-function render() {
-  document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
-    ${plantCard(plant)}
-  </div>`;
-}
+// function render() {
+//   document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
+//     ${plantCard(plant)}
+//   </div>`;
+// }
 
 function startGame() {
   plant = createPlant(Math.floor(Math.random() * 3) + 1);
@@ -121,10 +121,19 @@ render();
   // 4. עולים יום ומציירים מחדש
 }
 function render() {
+  const result = getResult();
+  if(result === "grown") {
+  log = `🎉 ${plant.name} גדל!`;
+}
+if(result === "wilted") {
+  log = `🥀 ${plant.name} נבל!`;
+}
   const title = `יום ${day}`;
-  const controls = `<button onclick="nextDay(water)">💧 השקיה</button>
-    <button onclick="nextDay(sun)">☀️ שמש</button>
-    <button onclick="nextDay(fertilize)">🧪 דשן (${plant.fertilizer})</button>`;
+const controls = result ?
+    `<button onclick="startGame()">🔄 משחק חדש</button>` :
+    `<button onclick="nextDay(water)">💧 השקיה</button>
+     <button onclick="nextDay(sun)">☀️ שמש</button>
+     <button onclick="nextDay(fertilize)">🧪 דשן (${plant.fertilizer})</button>`;
   document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
     <h2>${title}</h2>
     ${plantCard(plant)}
@@ -132,3 +141,23 @@ function render() {
     <div>${controls}</div>
   </div>`;
 }
+//ד4
+function getResult() {
+  if (plant.height >= plant.goal) {
+    return "grown";
+  }
+  if (plant.health <= 0) {
+    return "wilted";
+  }
+  return null;
+  // null, "grown", "wilted" - אין תוצאה, הצמח גדל, הצמח נבל
+}
+startGame();
+// render, getResult - אם יש תוצאה:
+//   - הכותרת: הצמח גדל, או: הצמח נבל
+//   - onclick="startGame()" - כפתור אחד של משחק חדש במקום שלושת הכפתורים
+
+
+//🔎 גילוי עצמי: בדקי איך כותבים { name, height } במקום { name: name, height: height } כשהשם זהה
+//כותבים עם פסיק אחכ בתנאי שהמשנה הוא עם אותו שם של הערך המתקבל
+//אתגר
