@@ -51,3 +51,53 @@ function progressBar(value, max, color) {
     <div style="background:${color};width:${percent}%;height:16px;border-radius:8px"></div>
   </div>`;
 }
+//ד2
+const roll = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+function water(p) {
+  const growth = roll(p.power - 3, p.power + 3);
+  p.height=Math.min(p.height + growth,100 );
+return `${p.emoji} ${p.name} גדל! הגובה גדל ב  ${growth} ס"מ`;
+  // roll(p.power - 3, p.power + 3) - כמה הצמח גבה
+  // Math.min - מוסיפים לגובה, אבל לא מעל היעד
+  // מחזירים הודעה עם האימוג'י, השם והגידול
+}
+
+
+function sun(p) {
+if(Math.random() < 0.3){
+  return `☁️ ${p.name} לא גדל היום, יש ענן`;
+}
+const growth = roll(p.power + 5, p.power * 2);
+ p.height = Math.min(p.height + growth, p.goal);
+return `${p.emoji} ${p.name} גדל! הגובה גדל ב  ${growth} ס"מ`;
+
+  // Math.random() < 0.3 - ב-30 אחוז יש ענן, ומחזירים הודעה בלי צמיחה
+  // roll(p.power + 5, p.power * 2) - הגידול ביום שמשי
+}
+
+function fertilize(p, amount = 30) {
+  if(p.fertilizer === 0){
+    return `💀 ${p.name} נגמר הדשן, לא ניתן להוסיף דשן`;
+  }
+  p.fertilizer -= 1;
+  p.health = Math.min(p.health + amount, p.maxHealth);
+  return `${p.emoji} ${p.name} קיבל דשן! הבריאות כעת הינה ${p.health}`;
+  // p.fertilizer === 0 - נגמר הדשן, מחזירים הודעה
+  // Math.min - מורידים דשן ומוסיפים בריאות, אבל לא מעל המקסימום
+}
+function heatWave(p) {
+  const damage = roll(10, 18);
+  p.health = Math.max(p.health - damage, 0);
+  return `${p.emoji} ${p.name} נפגע מחום! הבריאות נמוכה ל ${p.health}`;
+  // roll(10, 18) - הנזק לבריאות, ומחזירים הודעה
+  // Math.max - הבריאות לא יורדת מתחת ל-0
+}
+
+function caterpillars(p) {
+  const damage = roll(12, 22);
+  p.health = Math.max(p.health - damage, 0);
+  return `${p.emoji} ${p.name} נפגע מחרקים! הבריאות נמוכה ל ${p.health}`;
+  // roll(12, 22) - הנזק לבריאות, ומחזירים הודעה
+  // Math.max - הבריאות לא יורדת מתחת ל-0
+}
