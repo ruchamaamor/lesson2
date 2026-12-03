@@ -8,10 +8,10 @@ function createPlant(choice) {
         return { name: "חמניה", emoji: "🌻", height: 0, goal: 100, health: 120, maxHealth: 10, power: 10, fertilizer: 2 };
     }
     if (choice === 2) {
-        return { name: "עגבנייה", emoji: "🍅", height: 0, goal: 100, health: 90, maxHealth: 10, power: 14, fertilizer: 2};
+        return { name: "עגבנייה", emoji: "🍅", height: 0, goal: 100, health: 90, maxHealth: 90, power: 14, fertilizer: 2};
     }
      {
-        return { name: "גזר", emoji: "🥕", height: 0, goal: 100, health:100, maxHealth: 10, power: 12, fertilizer: 2 };
+        return { name: "גזר", emoji: "🥕", height: 0, goal: 100, health:100, maxHealth: 100, power: 12, fertilizer: 2 };
     }
 }
 
@@ -100,4 +100,35 @@ function caterpillars(p) {
   return `${p.emoji} ${p.name} נפגע מחרקים! הבריאות נמוכה ל ${p.health}`;
   // roll(12, 22) - הנזק לבריאות, ומחזירים הודעה
   // Math.max - הבריאות לא יורדת מתחת ל-0
+}
+//ד3
+function nextDay(careAction) {
+   if (plant.height >= plant.goal || plant.health <= 0) {
+    return;
+  }
+  log = careAction(plant);
+  if (plant.height < plant.goal && plant.health > 0) {
+    const problem = Math.random() < 0.7 ? caterpillars : heatWave;
+      log = log + "<br>" + problem(plant);
+  }
+  day++;
+render();
+  // 1. אם יש כבר תוצאה - יוצאים מהפונקציה
+  // 2. log = careAction(plant)
+  // 3. אם הצמח עוד לא גדל, מתרחשת בעיה באקראי:
+  //    const problem = Math.random() < 0.7 ? caterpillars : heatWave;
+  //    log = log + "<br>" + problem(plant);
+  // 4. עולים יום ומציירים מחדש
+}
+function render() {
+  const title = `יום ${day}`;
+  const controls = `<button onclick="nextDay(water)">💧 השקיה</button>
+    <button onclick="nextDay(sun)">☀️ שמש</button>
+    <button onclick="nextDay(fertilize)">🧪 דשן (${plant.fertilizer})</button>`;
+  document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
+    <h2>${title}</h2>
+    ${plantCard(plant)}
+    <p style="min-height:50px">${log}</p>
+    <div>${controls}</div>
+  </div>`;
 }
